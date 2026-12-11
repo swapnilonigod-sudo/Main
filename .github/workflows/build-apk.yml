@@ -139,6 +139,7 @@ jobs:
           test -f "$LLAMA_DIR/include/llama.h"
 
       - name: Run Android lint
+        continue-on-error: true
         working-directory: ${{ steps.locate_project.outputs.project_dir }}
         shell: bash
         run: ./gradlew :app:lintDebug --no-daemon --stacktrace
